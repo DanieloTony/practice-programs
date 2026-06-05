@@ -7,6 +7,7 @@ from app.db.session import get_db
 from app.schemas.auth import TokenData
 from app.repositories.user import UserRepository
 from app.models.user import User
+import uuid
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/v1/auth/login")
 
@@ -25,11 +26,12 @@ def get_current_user(
         user_id: str = payload.get("sub")
         if user_id is None:
             raise credentials_exception
+        user_id_uuid = uuid.UUID(user_id)
     except JWTError:
         raise credentials_exception
 
     user_repo = UserRepository(db)
-    user = user_repo.get_by_id(user_id=user_id)
+    user = user_repo.get_by_id(user_id=user_id_uuid)
     if user is None:
         raise credentials_exception
     return user

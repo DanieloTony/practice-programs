@@ -2,7 +2,7 @@
 
 A robust, production-grade Retrieval-Augmented Generation (RAG) system for integrating diverse personal data, managing a vector store, and providing context-rich answers via an LLM.
 
-Currently in **Week 2** development: Document Ingestion Pipeline, Celery Background Worker, Text Extraction (PDF, DOCX, TXT), Chunking, and Database Storage.
+Currently in **Week 2.1** development: Document Ingestion Pipeline Stabilization, Chunking Settings, Celery Retries, UI Improvements, and Metadata Integration.
 
 ## Tech Stack
 - **Backend**: FastAPI, SQLAlchemy, Alembic, Celery, Redis
@@ -24,7 +24,7 @@ Currently in **Week 2** development: Document Ingestion Pipeline, Celery Backgro
    ```bash
    cp .env.example .env
    ```
-2. Adjust the variables in `.env` as needed (e.g., `SECRET_KEY`).
+2. Adjust the variables in `.env` as needed (e.g., `SECRET_KEY`, `MAX_FILE_SIZE_MB`).
 
 ### Running the Project
 
@@ -55,30 +55,15 @@ docker compose exec backend alembic upgrade head
 - **Backend API Docs (Swagger UI)**: [http://localhost:8000/docs](http://localhost:8000/docs)
 - **Backend API Docs (ReDoc)**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
 
-## Development
-
-### Backend Structure
-Following Clean Architecture principles:
-- `app/api/v1/`: API route controllers
-- `app/core/`: Configuration, security logic, celery app
-- `app/db/`: Database connection and sessions
-- `app/models/`: SQLAlchemy ORM models (including `DocumentChunk`)
-- `app/schemas/`: Pydantic input/output schemas
-- `app/repositories/`: Database interaction layer
-- `app/services/`: Business logic layer (storage, chunking, extraction, celery tasks)
-- `app/dependencies/`: Reusable dependencies (like auth context)
-
-### Frontend Structure
-- `src/app/`: Next.js App Router pages (`/login`, `/register`, `/dashboard`, `/dashboard/documents`)
-- `src/components/ui/`: Reusable ShadCN UI components
-
 ## Document Ingestion Workflow
 1. User logs in and uploads a document via the Frontend (`/dashboard/documents`).
-2. The file is sent via API (`POST /api/v1/documents/upload`), saved locally using `LocalStorageProvider`, and a database record is created.
-3. A Celery task (`process_document_task`) is queued.
+2. The file is sent via API (`POST /api/v1/documents/upload`), saved locally using `LocalStorageProvider` (via DI), and a database record is created.
+   * Note: The endpoint enforces a maximum file size constraint.
+3. A Celery task (`process_document_task`) is queued with retry handling built in.
 4. The Celery worker picks up the task, reads the file, extracts the text using `pdfplumber`/`docx`, and splits it into chunks using the `RecursiveTextSplitter`.
-5. The extracted chunks are saved to the `DocumentChunk` table.
+5. The extracted chunks (and metadata) are saved to the `DocumentChunk` table.
 6. The frontend polls the API (`GET /api/v1/documents`) and updates the document status to `processed`.
+7. You can inspect chunks created via `GET /api/v1/documents/{document_id}/chunks`.
 
 ## Next Steps
 - **Week 3**: Gemini Embeddings and pgvector chunks integration.

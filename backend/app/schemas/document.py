@@ -10,3 +10,10 @@ class DocumentResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+class DocumentChunkResponse(BaseModel):
+    chunk_index: int
+    content: str
+    chunk_metadata: dict | None = None
+
+    model_config = ConfigDict(from_attributes=True)
