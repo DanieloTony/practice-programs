@@ -1,3 +1,4 @@
+import uuid
 import logging
 from app.core.celery_app import celery_app
 from app.db.session import SessionLocal
@@ -14,7 +15,7 @@ logger = logging.getLogger(__name__)
 def process_document_task(self, document_id: str):
     db: Session = SessionLocal()
     try:
-        document = db.query(Document).filter(Document.id == document_id).first()
+        document = db.query(Document).filter(Document.id == uuid.UUID(document_id)).first()
         if not document:
             logger.error(f"Document {document_id} not found.")
             return
@@ -48,17 +49,59 @@ def process_document_task(self, document_id: str):
         document.status = "processed"
         db.commit()
 
+        # Queue embedding generation
+        generate_embeddings_task.delay(document_id)
+
         return {"status": "success", "document_id": document_id, "chunks_created": len(chunks)}
     except Exception as e:
         db.rollback()
         logger.error(f"Error processing document {document_id}: {str(e)}")
 
-        # Determine if we should retry or fail permanently
         try:
-            # Retrying the task on exception
             raise self.retry(exc=e)
         except self.MaxRetriesExceededError:
-            document = db.query(Document).filter(Document.id == document_id).first()
+            document = db.query(Document).filter(Document.id == uuid.UUID(document_id)).first()
+            if document:
+                document.status = "failed"
+                db.commit()
+            return {"status": "error", "error": str(e), "message": "Max retries exceeded"}
+    finally:
+        db.close()
+
+
+@celery_app.task(bind=True, name="generate_embeddings_task", max_retries=3, default_retry_delay=60)
+def generate_embeddings_task(self, document_id: str):
+    db: Session = SessionLocal()
+    try:
+        from app.services.embeddings import GeminiEmbeddingProvider
+
+        document = db.query(Document).filter(Document.id == uuid.UUID(document_id)).first()
+        if not document:
+            logger.error(f"Document {document_id} not found for embeddings.")
+            return
+
+        chunks = db.query(DocumentChunk).filter(DocumentChunk.document_id == uuid.UUID(document_id)).order_by(DocumentChunk.chunk_index).all()
+        if not chunks:
+            return {"status": "success", "message": "No chunks found"}
+
+        provider = GeminiEmbeddingProvider()
+
+        texts = [chunk.content for chunk in chunks]
+        embeddings = provider.embed_documents(texts)
+
+        for chunk, embedding in zip(chunks, embeddings):
+            chunk.embedding = embedding
+
+        db.commit()
+        return {"status": "success", "document_id": document_id, "embeddings_created": len(embeddings)}
+
+    except Exception as e:
+        db.rollback()
+        logger.error(f"Error generating embeddings for document {document_id}: {str(e)}")
+        try:
+            raise self.retry(exc=e)
+        except self.MaxRetriesExceededError:
+            document = db.query(Document).filter(Document.id == uuid.UUID(document_id)).first()
             if document:
                 document.status = "failed"
                 db.commit()

@@ -1,27 +1,14 @@
-# Environments
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+.coverage
+htmlcov/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+uploads/
+frontend/node_modules/
+frontend/.next/
 
-# Byte-compiled / optimized / DLL files
 __pycache__/
-*.py[cod]
-*$py.class
-
-# Next.js
-.next/
+*.pyc
 node_modules/
-
-# Mac
-.DS_Store
-
-# IDEs
-.idea/
-.vscode/
-
-# Logs
-*.log
+.next/
+venv/

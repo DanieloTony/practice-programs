@@ -2,7 +2,7 @@
 
 A robust, production-grade Retrieval-Augmented Generation (RAG) system for integrating diverse personal data, managing a vector store, and providing context-rich answers via an LLM.
 
-Currently in **Week 2.1** development: Document Ingestion Pipeline Stabilization, Chunking Settings, Celery Retries, UI Improvements, and Metadata Integration.
+Currently in **Week 3** development: Embeddings + pgvector Retrieval.
 
 ## Tech Stack
 - **Backend**: FastAPI, SQLAlchemy, Alembic, Celery, Redis
@@ -24,7 +24,7 @@ Currently in **Week 2.1** development: Document Ingestion Pipeline Stabilization
    ```bash
    cp .env.example .env
    ```
-2. Adjust the variables in `.env` as needed (e.g., `SECRET_KEY`, `MAX_FILE_SIZE_MB`).
+2. Adjust the variables in `.env` as needed (e.g., `SECRET_KEY`, `MAX_FILE_SIZE_MB`, `GEMINI_API_KEY`).
 
 ### Running the Project
 
@@ -55,16 +55,14 @@ docker compose exec backend alembic upgrade head
 - **Backend API Docs (Swagger UI)**: [http://localhost:8000/docs](http://localhost:8000/docs)
 - **Backend API Docs (ReDoc)**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
 
-## Document Ingestion Workflow
+## Document Ingestion & Retrieval Workflow
 1. User logs in and uploads a document via the Frontend (`/dashboard/documents`).
-2. The file is sent via API (`POST /api/v1/documents/upload`), saved locally using `LocalStorageProvider` (via DI), and a database record is created.
-   * Note: The endpoint enforces a maximum file size constraint.
-3. A Celery task (`process_document_task`) is queued with retry handling built in.
+2. The file is sent via API (`POST /api/v1/documents/upload`), saved locally using `LocalStorageProvider`, and a database record is created.
+3. A Celery task (`process_document_task`) is queued.
 4. The Celery worker picks up the task, reads the file, extracts the text using `pdfplumber`/`docx`, and splits it into chunks using the `RecursiveTextSplitter`.
-5. The extracted chunks (and metadata) are saved to the `DocumentChunk` table.
-6. The frontend polls the API (`GET /api/v1/documents`) and updates the document status to `processed`.
-7. You can inspect chunks created via `GET /api/v1/documents/{document_id}/chunks`.
+5. The extracted chunks (and metadata) are saved to the `DocumentChunk` table, and `generate_embeddings_task` is triggered.
+6. The embedding task computes vectors for each chunk using Gemini APIs (`GeminiEmbeddingProvider`).
+7. Users can then query their knowledge base via the Semantic Search page (`/dashboard/search`) or by accessing the API (`POST /api/v1/search`), returning the top matching chunks based on cosine similarity.
 
 ## Next Steps
-- **Week 3**: Gemini Embeddings and pgvector chunks integration.
-- **Week 4**: Retrieval and LLM answering setup.
+- **Week 4**: Retrieval and LLM answering setup (Generation).
