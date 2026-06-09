@@ -2,7 +2,7 @@
 
 A robust, production-grade Retrieval-Augmented Generation (RAG) system for integrating diverse personal data, managing a vector store, and providing context-rich answers via an LLM.
 
-Currently in **Week 3** development: Embeddings + pgvector Retrieval.
+Currently in **Week 4 Preparations**: RAG Generation Pipeline Planning.
 
 ## Tech Stack
 - **Backend**: FastAPI, SQLAlchemy, Alembic, Celery, Redis
