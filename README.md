@@ -8,9 +8,11 @@ An evidence-first AI system designed for automated, audit-ready regulatory safet
 
 ### Prerequisites
 - Python 3.10+
-- Install dependencies:
+
+### Setup & Dependencies Installation
+Install all required dependencies using `requirements.txt`:
 ```bash
-pip install pandas openpyxl markdown python-docx pymupdf
+pip install -r requirements.txt
 ```
 
 ### Execution (One Command)
@@ -31,7 +33,7 @@ Executing `python run_pipeline.py` creates:
 - `output/report_output.md` (Markdown format)
 - `output/report_output.html` (Styled HTML format)
 - `output/report_output.docx` (Microsoft Word format)
-- `output/analytics_summary.json` (Deterministic master facts)
+- `output/analytics_summary.json` (Master deterministic analytics JSON)
 - `output/evaluation_report.json` (Automated evaluation metrics)
 - `prompts/` (Exported prompt templates and `prompts_manifest.json`)
 
