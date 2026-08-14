@@ -1,0 +1,74 @@
+{
+  "report_type": "pader",
+  "composite_quality_score": 0.887,
+  "average_grounding_score": 1.0,
+  "key_metric_accuracy": 1.0,
+  "factual_coverage_score": 0.433,
+  "section_evaluations": [
+    {
+      "section_id": "reporting_period",
+      "title": "1. Reporting Period & Header Information",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.8,
+      "is_grounded": true
+    },
+    {
+      "section_id": "narrative_summary",
+      "title": "2. Narrative Summary and Analysis",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.6,
+      "is_grounded": true
+    },
+    {
+      "section_id": "summary_analysis_of_cases",
+      "title": "3. Summary Analysis of Cases",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.0,
+      "is_grounded": true
+    },
+    {
+      "section_id": "reaction_analysis",
+      "title": "4. Reaction / Adverse Event Analysis",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.4,
+      "is_grounded": true
+    },
+    {
+      "section_id": "serious_cases_and_alerts",
+      "title": "5. Serious Cases / 15-Day Alert Reports",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.67,
+      "is_grounded": true
+    },
+    {
+      "section_id": "trends_and_observations",
+      "title": "6. Trends and Important Observations",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.0,
+      "is_grounded": true
+    },
+    {
+      "section_id": "history_of_actions",
+      "title": "7. History of Safety Actions Taken",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.5,
+      "is_grounded": true
+    },
+    {
+      "section_id": "case_index",
+      "title": "8. Case Index / Individual Case Listing",
+      "grounding_score": 1.0,
+      "unverified_numbers": [],
+      "coverage_score": 0.5,
+      "is_grounded": true
+    }
+  ],
+  "passes_regulatory_audit": true
+}
