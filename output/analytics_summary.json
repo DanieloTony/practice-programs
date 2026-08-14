@@ -1,0 +1,594 @@
+{
+  "product_name": "Bisoprolol",
+  "application_number": "B-1",
+  "reporting_period": {
+    "start_date": "2024-12-27",
+    "end_date": "2025-12-26",
+    "duration": "1 Year Reporting Interval"
+  },
+  "case_volume_and_seriousness": {
+    "total_rows_in_dataset": 1068,
+    "total_unique_cases": 1024,
+    "serious_cases": 1023,
+    "serious_percentage": 99.9,
+    "non_serious_cases": 1,
+    "non_serious_percentage": 0.1,
+    "seriousness_criteria_breakdown": {
+      "Death": {
+        "count": 67,
+        "percentage": 6.5
+      },
+      "Life-threatening": {
+        "count": 105,
+        "percentage": 10.3
+      },
+      "Hospitalization / Prolonged Hospitalization": {
+        "count": 480,
+        "percentage": 46.9
+      },
+      "Disability / Incapacity": {
+        "count": 43,
+        "percentage": 4.2
+      },
+      "Congenital Anomaly": {
+        "count": 7,
+        "percentage": 0.7
+      },
+      "Other Medically Important Condition": {
+        "count": 905,
+        "percentage": 88.4
+      }
+    }
+  },
+  "alert_15_day_summary": {
+    "total_15_day_alerts": 1023,
+    "fatal_alerts": 67,
+    "non_fatal_alerts": 956,
+    "percentage_of_total_cases": 99.9
+  },
+  "demographics": {
+    "age_groups": {
+      "Elderly (75+)": {
+        "count": 408,
+        "percentage": 39.8
+      },
+      "Elderly (65-74)": {
+        "count": 267,
+        "percentage": 26.1
+      },
+      "Adult (18-64)": {
+        "count": 249,
+        "percentage": 24.3
+      },
+      "Unknown": {
+        "count": 84,
+        "percentage": 8.2
+      },
+      "Pediatric (<18)": {
+        "count": 16,
+        "percentage": 1.6
+      }
+    },
+    "sex_distribution": {
+      "Female": {
+        "count": 503,
+        "percentage": 49.1
+      },
+      "Male": {
+        "count": 493,
+        "percentage": 48.1
+      },
+      "Unknown": {
+        "count": 28,
+        "percentage": 2.7
+      }
+    },
+    "country_distribution": {
+      "Eu": {
+        "count": 325,
+        "percentage": 31.7
+      },
+      "United Kingdom": {
+        "count": 278,
+        "percentage": 27.1
+      },
+      "France": {
+        "count": 187,
+        "percentage": 18.3
+      },
+      "Canada": {
+        "count": 55,
+        "percentage": 5.4
+      },
+      "Italy": {
+        "count": 52,
+        "percentage": 5.1
+      },
+      "Germany": {
+        "count": 39,
+        "percentage": 3.8
+      },
+      "Spain": {
+        "count": 26,
+        "percentage": 2.5
+      },
+      "Poland": {
+        "count": 21,
+        "percentage": 2.1
+      },
+      "Portugal": {
+        "count": 9,
+        "percentage": 0.9
+      },
+      "Unspecified": {
+        "count": 7,
+        "percentage": 0.7
+      },
+      "Belgium": {
+        "count": 4,
+        "percentage": 0.4
+      },
+      "United States": {
+        "count": 4,
+        "percentage": 0.4
+      },
+      "Ie": {
+        "count": 3,
+        "percentage": 0.3
+      },
+      "Ro": {
+        "count": 2,
+        "percentage": 0.2
+      },
+      "Sweden": {
+        "count": 2,
+        "percentage": 0.2
+      },
+      "Sa": {
+        "count": 2,
+        "percentage": 0.2
+      },
+      "Hr": {
+        "count": 2,
+        "percentage": 0.2
+      },
+      "Ua": {
+        "count": 2,
+        "percentage": 0.2
+      },
+      "Fi": {
+        "count": 1,
+        "percentage": 0.1
+      },
+      "Australia": {
+        "count": 1,
+        "percentage": 0.1
+      },
+      "Indonesia": {
+        "count": 1,
+        "percentage": 0.1
+      },
+      "China": {
+        "count": 1,
+        "percentage": 0.1
+      }
+    }
+  },
+  "adverse_reactions": {
+    "total_reported_reactions": 3648,
+    "unique_preferred_terms_count": 1122,
+    "top_preferred_terms": [
+      {
+        "preferred_term": "Acute kidney injury",
+        "occurrences": 81
+      },
+      {
+        "preferred_term": "Drug ineffective",
+        "occurrences": 60
+      },
+      {
+        "preferred_term": "Hypotension",
+        "occurrences": 48
+      },
+      {
+        "preferred_term": "Drug interaction",
+        "occurrences": 45
+      },
+      {
+        "preferred_term": "Dizziness",
+        "occurrences": 40
+      },
+      {
+        "preferred_term": "Bradycardia",
+        "occurrences": 39
+      },
+      {
+        "preferred_term": "Dyspnoea",
+        "occurrences": 39
+      },
+      {
+        "preferred_term": "Fatigue",
+        "occurrences": 35
+      },
+      {
+        "preferred_term": "Off label use",
+        "occurrences": 34
+      },
+      {
+        "preferred_term": "Diarrhoea",
+        "occurrences": 33
+      },
+      {
+        "preferred_term": "Fall",
+        "occurrences": 32
+      },
+      {
+        "preferred_term": "Condition aggravated",
+        "occurrences": 30
+      },
+      {
+        "preferred_term": "Asthenia",
+        "occurrences": 28
+      },
+      {
+        "preferred_term": "Medication error",
+        "occurrences": 27
+      },
+      {
+        "preferred_term": "Hypokalaemia",
+        "occurrences": 27
+      },
+      {
+        "preferred_term": "Hyponatraemia",
+        "occurrences": 25
+      },
+      {
+        "preferred_term": "Confusional state",
+        "occurrences": 24
+      },
+      {
+        "preferred_term": "Arthralgia",
+        "occurrences": 24
+      },
+      {
+        "preferred_term": "Syncope",
+        "occurrences": 23
+      },
+      {
+        "preferred_term": "Toxicity to various agents",
+        "occurrences": 23
+      }
+    ],
+    "top_serious_preferred_terms": [
+      {
+        "preferred_term": "Acute kidney injury",
+        "occurrences": 81
+      },
+      {
+        "preferred_term": "Drug ineffective",
+        "occurrences": 59
+      },
+      {
+        "preferred_term": "Hypotension",
+        "occurrences": 48
+      },
+      {
+        "preferred_term": "Drug interaction",
+        "occurrences": 45
+      },
+      {
+        "preferred_term": "Dizziness",
+        "occurrences": 40
+      },
+      {
+        "preferred_term": "Bradycardia",
+        "occurrences": 39
+      },
+      {
+        "preferred_term": "Dyspnoea",
+        "occurrences": 39
+      },
+      {
+        "preferred_term": "Fatigue",
+        "occurrences": 35
+      },
+      {
+        "preferred_term": "Off label use",
+        "occurrences": 34
+      },
+      {
+        "preferred_term": "Diarrhoea",
+        "occurrences": 33
+      },
+      {
+        "preferred_term": "Fall",
+        "occurrences": 32
+      },
+      {
+        "preferred_term": "Condition aggravated",
+        "occurrences": 30
+      },
+      {
+        "preferred_term": "Asthenia",
+        "occurrences": 28
+      },
+      {
+        "preferred_term": "Medication error",
+        "occurrences": 27
+      },
+      {
+        "preferred_term": "Hypokalaemia",
+        "occurrences": 27
+      },
+      {
+        "preferred_term": "Hyponatraemia",
+        "occurrences": 25
+      },
+      {
+        "preferred_term": "Confusional state",
+        "occurrences": 24
+      },
+      {
+        "preferred_term": "Arthralgia",
+        "occurrences": 24
+      },
+      {
+        "preferred_term": "Syncope",
+        "occurrences": 23
+      },
+      {
+        "preferred_term": "Toxicity to various agents",
+        "occurrences": 23
+      }
+    ]
+  },
+  "outcomes": {
+    "total_outcomes_recorded": 3642,
+    "outcomes_breakdown": {
+      "Recovered / resolved": {
+        "count": 1347,
+        "percentage": 37.0
+      },
+      "Unknown": {
+        "count": 1135,
+        "percentage": 31.2
+      },
+      "Not recovered / not resolved / ongoing": {
+        "count": 569,
+        "percentage": 15.6
+      },
+      "Recovering / resolving": {
+        "count": 420,
+        "percentage": 11.5
+      },
+      "Fatal": {
+        "count": 137,
+        "percentage": 3.8
+      },
+      "Recovered / resolved with sequelae": {
+        "count": 34,
+        "percentage": 0.9
+      }
+    }
+  },
+  "temporal_trends": {
+    "monthly_case_counts": [
+      {
+        "month": "2024-12",
+        "case_count": 21
+      },
+      {
+        "month": "2025-01",
+        "case_count": 75
+      },
+      {
+        "month": "2025-02",
+        "case_count": 94
+      },
+      {
+        "month": "2025-03",
+        "case_count": 83
+      },
+      {
+        "month": "2025-04",
+        "case_count": 78
+      },
+      {
+        "month": "2025-05",
+        "case_count": 80
+      },
+      {
+        "month": "2025-06",
+        "case_count": 84
+      },
+      {
+        "month": "2025-07",
+        "case_count": 109
+      },
+      {
+        "month": "2025-08",
+        "case_count": 64
+      },
+      {
+        "month": "2025-09",
+        "case_count": 76
+      },
+      {
+        "month": "2025-10",
+        "case_count": 102
+      },
+      {
+        "month": "2025-11",
+        "case_count": 75
+      },
+      {
+        "month": "2025-12",
+        "case_count": 83
+      }
+    ],
+    "peak_month": {
+      "month": "2025-07",
+      "case_count": 109
+    },
+    "lowest_month": {
+      "month": "2024-12",
+      "case_count": 21
+    }
+  },
+  "history_of_actions": {
+    "actions_supplied": false,
+    "statement": "No safety-related regulatory actions (such as labeling updates, clinical holds, or safety-related study initiations) were provided in the dataset for this reporting interval."
+  },
+  "case_index_sample": [
+    {
+      "case_id": "24780403",
+      "received_date": "20241227",
+      "country": "Italy",
+      "age": "85.0",
+      "sex": "Female",
+      "reaction": "Rectal haemorrhage,Deficiency anaemia",
+      "seriousness": "Serious",
+      "outcome": "unknown,unknown"
+    },
+    {
+      "case_id": "24780599",
+      "received_date": "20241227",
+      "country": "France",
+      "age": "69.0",
+      "sex": "Female",
+      "reaction": "Coma",
+      "seriousness": "Serious",
+      "outcome": "recovered/resolved"
+    },
+    {
+      "case_id": "24780680",
+      "received_date": "20241227",
+      "country": "France",
+      "age": "85.0",
+      "sex": "Male",
+      "reaction": "Acute kidney injury",
+      "seriousness": "Serious",
+      "outcome": "recovered/resolved"
+    },
+    {
+      "case_id": "24784771",
+      "received_date": "20241228",
+      "country": "United Kingdom",
+      "age": "86.0",
+      "sex": "Female",
+      "reaction": "Muscle spasms",
+      "seriousness": "Serious",
+      "outcome": "recovered/resolved"
+    },
+    {
+      "case_id": "24784845",
+      "received_date": "20241228",
+      "country": "United Kingdom",
+      "age": "35.0",
+      "sex": "Male",
+      "reaction": "Chest pain,Anxiety,Panic attack",
+      "seriousness": "Serious",
+      "outcome": "not recovered/not resolved/ongoing,recovering/resolving,recovering/resolving"
+    },
+    {
+      "case_id": "24784920",
+      "received_date": "20241228",
+      "country": "United Kingdom",
+      "age": "60.0",
+      "sex": "Female",
+      "reaction": "Genital burning sensation",
+      "seriousness": "Serious",
+      "outcome": "not recovered/not resolved/ongoing"
+    },
+    {
+      "case_id": "24784985",
+      "received_date": "20241228",
+      "country": "United Kingdom",
+      "age": "78.0",
+      "sex": "Male",
+      "reaction": "Pemphigoid",
+      "seriousness": "Serious",
+      "outcome": "unknown"
+    },
+    {
+      "case_id": "24784989",
+      "received_date": "20241228",
+      "country": "United Kingdom",
+      "age": "59.0",
+      "sex": "Male",
+      "reaction": "Drug interaction,Hypersensitivity",
+      "seriousness": "Serious",
+      "outcome": "unknown,unknown"
+    },
+    {
+      "case_id": "24787006",
+      "received_date": "20241230",
+      "country": "United Kingdom",
+      "age": "59.0",
+      "sex": "Male",
+      "reaction": "Bradycardia,Medication error",
+      "seriousness": "Serious",
+      "outcome": "not recovered/not resolved/ongoing,unknown"
+    },
+    {
+      "case_id": "24787240",
+      "received_date": "20241230",
+      "country": "United Kingdom",
+      "age": "45.0",
+      "sex": "Male",
+      "reaction": "Muscle twitching,Muscle spasms",
+      "seriousness": "Serious",
+      "outcome": "not recovered/not resolved/ongoing,not recovered/not resolved/ongoing"
+    },
+    {
+      "case_id": "24787307",
+      "received_date": "20241230",
+      "country": "United Kingdom",
+      "age": "64.0",
+      "sex": "Female",
+      "reaction": "Cardiac arrest",
+      "seriousness": "Serious",
+      "outcome": "recovering/resolving"
+    },
+    {
+      "case_id": "24787627",
+      "received_date": "20241230",
+      "country": "Italy",
+      "age": "88.0",
+      "sex": "Female",
+      "reaction": "Hypoglycaemia,Acidosis",
+      "seriousness": "Serious",
+      "outcome": "recovering/resolving,recovering/resolving"
+    },
+    {
+      "case_id": "24791327",
+      "received_date": "20241231",
+      "country": "France",
+      "age": "81.0",
+      "sex": "Female",
+      "reaction": "Cardiac failure",
+      "seriousness": "Serious",
+      "outcome": "not recovered/not resolved/ongoing"
+    },
+    {
+      "case_id": "24791598",
+      "received_date": "20241231",
+      "country": "France",
+      "age": "72.0",
+      "sex": "Female",
+      "reaction": "Hepatic cytolysis",
+      "seriousness": "Serious",
+      "outcome": "recovering/resolving"
+    },
+    {
+      "case_id": "24791831",
+      "received_date": "20241231",
+      "country": "United Kingdom",
+      "age": "nan",
+      "sex": "Nan",
+      "reaction": "Cardiogenic shock",
+      "seriousness": "Serious",
+      "outcome": "unknown"
+    }
+  ]
+}
